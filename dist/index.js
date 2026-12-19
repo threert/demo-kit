@@ -9,6 +9,7 @@
 // Opt-in and self-contained: nothing here is part of ThreeRT's runtime or clients,
 // and nothing is specific to one demo. Plain DOM, one injected stylesheet.
 import { css } from "./style.js";
+export { mountTwinStickControls } from "./twin-stick.js";
 const defaults = {
     browserChip: 'Ray tracing off',
     browserChipDetail: 'WebGPU raster',
@@ -217,6 +218,8 @@ export function mountDemoKit(options) {
     const saved = store(options.storage ?? 'threert-demo-kit');
     const helpKey = options.helpKey ?? '?';
     const root = node('div', 'dk');
+    if (native && platform === 'android')
+        root.classList.add('dk-android');
     const kinds = Object.keys(options.controls).filter((k) => options.controls[k]?.length);
     let input = options.input?.() ?? detectInput();
     if (!kinds.includes(input))
@@ -258,6 +261,7 @@ export function mountDemoKit(options) {
     const toggle = node('button', 'dk-toggle');
     toggle.type = 'button';
     toggle.title = copy.more;
+    toggle.setAttribute('aria-label', copy.more);
     toggle.append(node('kbd', undefined, helpKey === '?' ? '?' : helpKey), node('span', 'dk-label', copy.controlsTitle));
     const items = node('span', 'dk-items');
     const fold = node('button', 'dk-fold');
@@ -269,6 +273,7 @@ export function mountDemoKit(options) {
     root.append(top, bottom);
     (options.parent ?? document.body).append(root);
     function renderLegend() {
+        root.classList.toggle('dk-touch-hud', !!options.touchHUD && input === 'touch');
         items.replaceChildren(...(options.controls[input] ?? []).map(controlNodes));
     }
     function renderHelp() {

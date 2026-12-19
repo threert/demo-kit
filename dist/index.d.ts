@@ -1,3 +1,5 @@
+export { mountTwinStickControls, type TwinStickControls, type TwinStickOptions, type TouchAction } from './twin-stick.ts';
+export { type Stick, type PadButton, type TwinStickFrame } from './controller.ts';
 export type InputKind = 'keyboard' | 'touch' | 'gamepad';
 export type Platform = 'mac' | 'windows' | 'ios' | 'android' | 'other';
 /** One legend entry: keycaps (`keys`) or a touch gesture (`gesture`), then what it does. */
@@ -78,6 +80,8 @@ export interface DemoKitOptions {
     copy?: Partial<Copy> | undefined;
     /** Override the input kind detection (for example from the client's input scheme). */
     input?: (() => InputKind | undefined) | undefined;
+    /** Leave the lower corners clear for visible sticks. Keep a help button at the top right. */
+    touchHUD?: boolean;
     /** Key that opens the full list. Default "?". */
     helpKey?: string | undefined;
     /** localStorage prefix for the folded legend and the iPhone steps. */

@@ -68,5 +68,16 @@ export const css = `
 .dk-links a{color:var(--dk-dim);text-underline-offset:3px}
 .dk [hidden]{display:none!important}
 @media (max-width:520px){.dk{font-size:12px}.dk-bar{gap:5px 10px}}
+.dk-touch-hud .dk-tl,.dk-touch-hud .dk-bl{top:max(10px,env(safe-area-inset-top))}
+.dk-touch-hud.dk-android{--dk-menu:var(--threert-menu-inset,104px)}
+.dk-touch-hud .dk-bl{bottom:auto;left:auto;right:calc(max(12px,env(safe-area-inset-right)) + var(--dk-menu,0px));align-items:flex-end;flex-direction:column}
+.dk-touch-hud .dk-items,.dk-touch-hud .dk-fold,.dk-touch-hud .dk-toggle span,.dk-touch-hud .dk-chip small{display:none}
+.dk-touch-hud .dk-chip{min-height:44px;border-radius:22px}
+.dk-touch-hud .dk-bar{padding:0;border-radius:50%;opacity:1}
+.dk-touch-hud .dk-toggle{height:42px;width:42px;justify-content:center;padding:0}
+.dk-touch-hud .dk-toggle kbd{background:none;border:none;font-size:17px}
+.dk-touch-hud .dk-toggle:hover kbd,.dk-touch-hud .dk-toggle.dk-open kbd{color:var(--dk-accent)}
+.dk-touch-hud .dk-card{max-height:calc(100vh - 90px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+.dk-touch-hud .dk-tabs button,.dk-touch-hud .dk-btn{min-height:40px}
 @media (prefers-reduced-motion:reduce){.dk *{animation:none!important;transition:none!important}}
 `

@@ -20,6 +20,6 @@ for (const entry of ['src/index.ts', 'dist/index.js']) {
   console.log(`${entry}: ${(code.length / 1024).toFixed(1)} KiB minified`)
 }
 const types = readFileSync(join(root, 'dist/index.d.ts'), 'utf8')
-for (const name of ['mountDemoKit', 'appFunnel', 'detectPlatform', 'insideThreeRT'])
+for (const name of ['mountDemoKit', 'mountTwinStickControls', 'appFunnel', 'detectPlatform', 'insideThreeRT'])
   if (!types.includes(name)) throw new Error('dist/index.d.ts lacks ' + name)
 console.log('ok')
