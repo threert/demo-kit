@@ -10,6 +10,9 @@
 // and nothing is specific to one demo. Plain DOM, one injected stylesheet.
 import { css } from './style.ts'
 
+export { mountTwinStickControls, type TwinStickControls, type TwinStickOptions, type TouchAction } from './twin-stick.ts'
+export { type Stick, type PadButton, type TwinStickFrame } from './controller.ts'
+
 export type InputKind = 'keyboard' | 'touch' | 'gamepad'
 export type Platform = 'mac' | 'windows' | 'ios' | 'android' | 'other'
 
@@ -93,6 +96,8 @@ export interface DemoKitOptions {
   copy?: Partial<Copy> | undefined
   /** Override the input kind detection (for example from the client's input scheme). */
   input?: (() => InputKind | undefined) | undefined
+  /** Leave the lower corners clear for visible sticks. Keep a help button at the top right. */
+  touchHUD?: boolean
   /** Key that opens the full list. Default "?". */
   helpKey?: string | undefined
   /** localStorage prefix for the folded legend and the iPhone steps. */
@@ -318,6 +323,7 @@ export function mountDemoKit(options: DemoKitOptions): DemoKit {
   const saved = store(options.storage ?? 'threert-demo-kit')
   const helpKey = options.helpKey ?? '?'
   const root = node('div', 'dk')
+  if (native && platform === 'android') root.classList.add('dk-android')
   const kinds = (Object.keys(options.controls) as InputKind[]).filter((k) => options.controls[k]?.length)
   let input: InputKind = options.input?.() ?? detectInput()
   if (!kinds.includes(input)) input = kinds[0] ?? 'keyboard'
@@ -360,6 +366,7 @@ export function mountDemoKit(options: DemoKitOptions): DemoKit {
   const toggle = node('button', 'dk-toggle')
   toggle.type = 'button'
   toggle.title = copy.more
+  toggle.setAttribute('aria-label', copy.more)
   toggle.append(node('kbd', undefined, helpKey === '?' ? '?' : helpKey), node('span', 'dk-label', copy.controlsTitle))
   const items = node('span', 'dk-items')
   const fold = node('button', 'dk-fold')
@@ -372,6 +379,7 @@ export function mountDemoKit(options: DemoKitOptions): DemoKit {
   ;(options.parent ?? document.body).append(root)
 
   function renderLegend() {
+    root.classList.toggle('dk-touch-hud', !!options.touchHUD && input === 'touch')
     items.replaceChildren(...(options.controls[input] ?? []).map(controlNodes))
   }
   function renderHelp() {
