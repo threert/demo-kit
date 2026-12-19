@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>demo-kit</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden }
+  /* A bright sky over dark paving: the hints must read on both. */
+  body { background: linear-gradient(#e4ded3, #b9b1a3 52%, #3a3733 53%, #1b1a18) }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100% }
+</style>
+</head>
+<body>
+<script type="module">
+  import { mountDemoKit } from '../src/index.ts'
+  const q = new URLSearchParams(location.search)
+  const state = q.get('rt') // on | off | unavailable | pending: pretend to be inside ThreeRT
+  mountDemoKit({
+    title: 'Demo controls',
+    native: !!state,
+    platform: q.get('platform') ?? undefined,
+    status: () => (state ? { rayTracing: state } : undefined),
+    controls: {
+      keyboard: [
+        { keys: ['W', 'A', 'S', 'D'], label: 'walk' },
+        { keys: ['⇧'], label: 'run' },
+        { gesture: 'drag', label: 'look' },
+        { keys: ['M'], label: 'guided walk' },
+      ],
+      touch: [
+        { gesture: 'drag left', label: 'walk' },
+        { gesture: 'drag right', label: 'look' },
+      ],
+    },
+    more: { keyboard: [{ keys: ['1', '–', '6'], label: 'time and weather' }], touch: [{ gesture: 'hold', label: 'lights' }] },
+    actions: [{ label: 'Guided walk', run: () => console.log('tour') }],
+    links: [{ label: 'Home', href: '/' }, { label: 'Source', href: 'https://github.com/threert/demo-kit' }],
+    app: {
+      open: 'threert://github.com/threert/EdinburghRT',
+      download: 'https://threert.dev/download/',
+      testflight: 'https://testflight.apple.com/join/txC8NUBS',
+      testflightApp: 'https://apps.apple.com/app/testflight/id899247664',
+    },
+  })
+</script>
+</body>
+</html>
