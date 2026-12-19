@@ -9,7 +9,7 @@ Corner hints for ThreeRT's own demos (EdinburghRT, StrasbourgRT, …):
 - **App funnel**, also usable on its own (for example on a loading screen):
   - macOS and Windows: open in ThreeRT, or download.
   - iPhone: three numbered steps — install TestFlight, join the beta, open the demo. Completed steps are remembered across the trip to the App Store, and if `threert://` doesn't open there's a fallback message.
-  - Android: an honest note you write yourself.
+  - Android: open in ThreeRT, or download, when `app.opensOnAndroid` is set. Otherwise only the note (write an honest one) and the downloads link.
 
 It's an opt-in library for demos we write. It isn't part of ThreeRT's runtime or clients, and apps built on ThreeRT never load it. It's plain DOM with one injected stylesheet, has no dependencies and is about 15 KiB minified. It works in browsers and in ThreeRT's mirrored HUD (linkedom), and bundles through Vite and through `threert package` (esbuild).
 

@@ -23,6 +23,8 @@ export interface AppLinks {
     testflightApp?: string | undefined;
     /** Name of the app in buttons. */
     name?: string | undefined;
+    /** The Android app opens this demo: Android gets Open and Get like a Mac. Otherwise only the note and downloads. */
+    opensOnAndroid?: boolean | undefined;
 }
 export interface Copy {
     browserChip: string;

@@ -27,7 +27,7 @@ const defaults = {
     windowsNote: 'Preview for Windows. Needs a DirectX 12 GPU with ray tracing.',
     iosNote: 'Ray tracing needs iPhone 15 Pro or later. Older iPhones open the demo in raster.',
     androidNote: 'ThreeRT for Android is a preview.',
-    otherNote: 'ThreeRT runs on macOS, Windows and iPhone.',
+    otherNote: 'ThreeRT runs on macOS, Windows, iPhone and Android.',
     missed: "ThreeRT didn't open. Install it first.",
     iosMissed: "ThreeRT didn't open. Do steps 1 and 2 first, then come back here.",
     controlsTitle: 'Controls',
@@ -177,15 +177,16 @@ export function appFunnel(options = {}) {
         return root;
     }
     const cta = node('div', 'dk-cta');
-    if (platform === 'mac' || platform === 'windows') {
+    if (platform === 'mac' || platform === 'windows' || (platform === 'android' && app.opensOnAndroid)) {
         if (app.open) {
             const open = link(`Open in ${name}`, app.open, true);
             watchLaunch(open, () => root.classList.add('dk-missed'));
             cta.append(open);
         }
-        const id = platform === 'mac' ? 'mac' : 'windows';
-        cta.append(link(platform === 'mac' ? `Get ${name} for Mac` : `Get ${name} for Windows`, anchor(id), !app.open));
-        root.append(cta, miss(copy.missed), node('p', 'dk-note', platform === 'mac' ? copy.macNote : copy.windowsNote));
+        const get = { mac: `Get ${name} for Mac`, windows: `Get ${name} for Windows`, android: `Get ${name} for Android` };
+        cta.append(link(get[platform], anchor(platform), !app.open));
+        const note = { mac: copy.macNote, windows: copy.windowsNote, android: copy.androidNote };
+        root.append(cta, miss(copy.missed), node('p', 'dk-note', note[platform]));
     }
     else if (platform === 'android') {
         root.append(node('p', 'dk-note', copy.androidNote));
